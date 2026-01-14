@@ -13,7 +13,7 @@ const Fotter = () => {
         <img src={facebook_icon} className='w-[30px] cursor-pointer' />
         <img src={youtube_icon} className='w-[30px] cursor-pointer' />
       </div>
-      <ul className='grid  grid-cols-4 list-none mb-[30px] gap-[15px]' >
+      <ul className='grid  grid-cols-4 list-none mb-[30px] gap-y-[15px] gap-x-[75px]' >
         <li>Audio Description</li>
         <li>Help Center</li>
         <li>Gift Cards</li>
@@ -26,7 +26,7 @@ const Fotter = () => {
         <li>Corprate Information</li>
         <li>Contact Us</li>
       </ul>
-      <p className='text-gray-400 '>Netflix, @MohanSunkara</p>
+      <p className='text-white  bold flex justify-center '>Netflix,<span className='text-gray-400'> @MohanSunkara</span> </p>
     </div>
   )
 }
