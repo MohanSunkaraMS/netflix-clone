@@ -35,7 +35,7 @@ const Home = () => {
             </button>
 
           </div>
-          <TitleCards />
+          {/* <TitleCards /> */}
         </div>
       </div>
 
