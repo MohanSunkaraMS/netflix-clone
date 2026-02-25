@@ -37,16 +37,16 @@ const signup = async (name, email, password) => {
         toast.error(error.code.split("/")[1].split("-").join(" "));
     }
 }
-const login = (email, password) => {
+const login = async (email, password) => {
     try {
-        signInWithEmailAndPassword(auth, email, password)
-        // toast.success("Logged In successfully")
+        await signInWithEmailAndPassword(auth, email, password)
+        toast.success("Logged In successfully")
     }
     catch (error) {
         console.log(error)
         toast.error(error.code.split("/")[1].split("-").join(" "));
-        toast.error(error.code)
-        alert(error)
+        // toast.error(error.code)
+        // alert(error)
     }
 }
 

@@ -7,8 +7,11 @@ import info_icon from "../../assets/info_icon.png"
 import TitleCards from '@/components/TitleCards/TitleCards'
 import cards_data from '@/assets/cards/Cards_data'
 import Fotter from '@/components/Fotter/Fotter'
+import { useParams } from 'react-router-dom'
 
 const Home = () => {
+  const params = useParams()
+  console.log("params",params)
   return (
     <div className=''>
       <Navbar />
@@ -20,7 +23,7 @@ const Home = () => {
         <div className="absolute bottom-0 left-0 right-0 pl-20">
 
           <img src={hero_title} className='w-[90%] max-w-[420px] mb-[30px]' />
-          <p className='max-w-[700px] text-[17px] mb-[20px]'> Discovring his ties to a secret ancient order , a young man living in
+          <p className='max-w-[700px] bold  text-[17px] mb-[20px]'> Discovring his ties to a secret ancient order , a young man living in
             modern Isanbul embarks on a quest to save the city from an immortal enemy.
           </p>
           <div className="flex gap-[10px] mb-[50px]">
@@ -40,7 +43,7 @@ const Home = () => {
       </div>
 
       <div className='morecards pl-20'>
-        <TitleCards title={"Blockbuster Movies"} category={"top_rated"} />
+        <TitleCards title="Blockbuster Movies" category={"top_rated"} />
         <TitleCards title={"Only on Netflix"} category={"popular"}  />
         <TitleCards title={"Upcoming"} category={"upcoming"}  />
         <TitleCards title={"Top Pics for You"} category={"now_playing"}  />

@@ -1,24 +1,26 @@
 import React, { useState } from 'react'
 import logo from "../../assets/logo.png"
 import background_banner from "../../assets/background_banner.jpg"
-import { login, signup } from "../../firebase"
+import { useDispatch, useSelector } from 'react-redux'
+import { loginUser, signupUser } from '../../redux/slices/authSlice'
 import netflix_spinner from "../../assets/netflix_spinner.gif"
 
 const Login = () => {
+  const dispatch = useDispatch()
+  const { loading } = useSelector((state) => state.auth)
+
   const [signState, setsignState] = useState("Sign In")
   const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
-  const [loading, setLoading] = useState(false);
 
   const user_auth = async (event) => {
     event.preventDefault()
-    setLoading(true)
     if (signState === "Sign In") {
-      await login(email, password)
+      dispatch(loginUser({ email, password }))
     } else {
-      await signup(name, email, password)
-    } setLoading(false)
+      dispatch(signupUser({ name, email, password }))
+    }
   }
 
   return (
@@ -43,7 +45,7 @@ const Login = () => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className='w-full h-[50px] bg-[#333] text-white text-[16px]
-              my-[12px] font-semibold border-0 outline-none rounded-[4px] py-[16px] px-[25px]'
+              my-[12px] font-semibold border-0 outline-none appearance-none  rounded-[4px] py-[16px] px-[25px]'
                 placeholder='Your Name'
               />
             )}
@@ -53,7 +55,7 @@ const Login = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className='w-full h-[50px] bg-[#333] text-white text-[16px]
-            my-[12px] font-semibold border-0 outline-none rounded-[4px] py-[16px] px-[25px]'
+            my-[12px] font-semibold border-0 outline-none appearance-none rounded-[4px] py-[16px] px-[25px]'
               placeholder='Email'
             />
 
